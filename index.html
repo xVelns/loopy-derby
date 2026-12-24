@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?dd81f79e">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ff6a13%22%2F%3E%3Cpath%20d%3D%22M8%2044h14a14%2014%200%201%201%2020%200h14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 </head>
@@ -44,7 +44,7 @@
 <symbol id="i-quit" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M18.500 7.500a8 8 0 1 0 1.400 6.500"/><path class="f" d="M20.500 2.500v7h-7z"/></symbol>
 <symbol id="i-brake" viewBox="0 0 24 24"><path d="m5 12 7 7 7-7M5 5l7 7 7-7"/></symbol>
-<symbol id="i-drift" viewBox="0 0 24 24"><path d="M7 21c-3-6 5-7 2-13M15 21c-3-6 5-7 2-13"/><path class="f" d="m5 9 3.500-6L13 8zM13 9l3.500-6L21 8z"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6"/><path d="M4.6 5a10.5 10.5 0 0 0 0 14M19.4 5a10.5 10.5 0 0 1 0 14M10.6 15.200V9h1.700a1.9 1.9 0 0 1 0 3.800h-1.700"/></symbol>
 <symbol id="i-wings" viewBox="0 0 24 24"><path class="f" d="M10.500 9C8 5 4 4.500 1 5.500c0 5 4 9 9.500 9zM13.500 9c2.500-4 6.500-4.500 9.500-3.500 0 5-4 9-9.500 9z"/><path d="M12 6v13"/></symbol>
 </svg>
 
@@ -115,9 +115,8 @@
           <div class="wide"><span>Bot mood</span><div id="g-level" class="seg" role="radiogroup" aria-label="Bot mood"></div></div>
         </div>
       </fieldset>
-      <div class="row foot"><button id="g-swap" class="btn small">Race with friends</button></div>
     </div>
-    <div class="bar"><p id="g-why" hidden></p><button id="g-race" class="btn big red" aria-describedby="g-why">Race</button><p id="g-wait" role="status" hidden></p></div>
+    <div class="bar"><p id="g-why" hidden></p><button id="g-swap" class="btn">Race with friends</button><button id="g-race" class="btn big red" aria-describedby="g-why">Race</button><p id="g-wait" role="status" hidden></p></div>
   </div>
 </section>
 
@@ -138,14 +137,14 @@
   <button id="h-item" aria-label="Use pick-up"><span class="reel"></span><span class="ammo" hidden><i></i><i></i><i></i></span><kbd>E</kbd></button>
   <div id="h-speed" aria-hidden="true">
     <svg class="flare"><use href="#burst"/></svg>
-    <svg class="dial" viewBox="0 0 200 200"><circle class="rim" cx="100" cy="100" r="97"/><circle class="slot" cx="100" cy="100" r="88"/><circle class="charge" cx="100" cy="100" r="88" pathLength="100"/><circle class="face" cx="100" cy="100" r="78"/><g class="ticks"></g><path class="needle" d="M94 104 98 34h4l4 70z"/><circle class="cap" cx="100" cy="100" r="13"/><text class="num" x="100" y="152">0</text><text class="unit" x="100" y="170"><tspan>toy </tspan>mph</text></svg>
+    <svg class="dial" viewBox="0 0 200 200"><circle class="rim" cx="100" cy="100" r="97"/><circle class="slot" cx="100" cy="100" r="88"/><circle class="face" cx="100" cy="100" r="78"/><g class="ticks"></g><path class="needle" d="M94 104 98 34h4l4 70z"/><circle class="cap" cx="100" cy="100" r="13"/><text class="num" x="100" y="152">0</text><text class="unit" x="100" y="170"><tspan>toy </tspan>mph</text></svg>
   </div>
   <div id="h-hold" role="status" hidden><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84"/><circle class="fill" cx="100" cy="100" r="84" pathLength="100"/></svg><b>Back on the track</b></div>
   <div id="pad">
     <div class="steer"><b><svg><use href="#i-prev"/></svg></b><b><svg><use href="#i-next"/></svg></b></div>
     <button class="reset" aria-label="Back on the track, hold for a second"><svg><use href="#i-reset"/></svg></button>
     <button class="brake" aria-label="Brake"><svg><use href="#i-brake"/></svg></button>
-    <button class="drift"><svg><use href="#i-drift"/></svg><span>Drift</span></button>
+    <button class="hand"><svg><use href="#i-hand"/></svg><span>Handbrake</span></button>
   </div>
 </section>
 
@@ -179,14 +178,14 @@
   <dl>
     <div><dt><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd></div>
     <div><dt><kbd>&uarr;</kbd><kbd>&darr;</kbd> or <kbd>W</kbd><kbd>S</kbd></dt><dd>Go and brake</dd></div>
-    <div><dt><kbd>Space</kbd></dt><dd>Drift. In the air, hold it to open your wings</dd></div>
+    <div><dt><kbd>Space</kbd></dt><dd>Handbrake. Use it with steering to swing round tight bends. In the air, hold it to open your wings</dd></div>
     <div><dt><kbd>E</kbd> or <kbd>Shift</kbd></dt><dd>Use your pick-up</dd></div>
     <div><dt><kbd>H</kbd></dt><dd>Honk</dd></div>
     <div><dt><kbd>C</kbd></dt><dd>Change camera</dd></div>
     <div><dt><kbd>R</kbd></dt><dd>Stuck? Hold it for a second to get back on the track</dd></div>
     <div><dt><kbd>Esc</kbd></dt><dd>Pause and settings</dd></div>
   </dl>
-  <p>On a phone the car drives itself forward. Steer with your left thumb, and drift, brake and fire with your right. Stuck? Hold the round arrow for a second.</p>
+  <p>On a phone the car drives itself forward. Steer with your left thumb, and brake, pull the handbrake and fire with your right. Stuck? Hold the round arrow for a second.</p>
   <p>In a tournament the points of all races add up. The leader starts each new race from the back.</p>
   <form method="dialog"><button class="btn sun">Got it</button></form>
 </dialog>
@@ -215,6 +214,6 @@
   <form method="dialog"><button id="set-ok" class="btn sun">Done</button><button type="button" id="set-full" class="btn small">Full screen</button><button type="button" id="set-reset" class="btn small">Back to normal</button></form>
 </dialog>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?36171b85"></script>
 </body>
 </html>
