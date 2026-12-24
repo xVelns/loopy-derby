@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Loopy Derby</title>
-<meta name="description" content="Loopy Derby is a silly 3D toy-car racing game for the browser. Pick a toy car, a paint colour and a daft driver, then race friends on their own devices or up to seven bots around ten plastic tracks with loops, spirals and jumps, using pick-ups and pop-out wings. String two to ten tracks together into a tournament that ends with a podium show for the winners and a separate party for whoever came last. It looks like a toy shop: blister packs, bright orange track and glossy die-cast cars. An arcade, top-down multiplayer kart racer and party game.">
+<meta name="description" content="Loopy Derby is a silly 3D toy-car racing game for the browser. Pick a toy car, a paint colour and a daft driver, then race friends on their own devices or up to seven bots around twenty plastic tracks with loops, spirals and jumps, using pick-ups and pop-out wings. String two or more tracks together into a tournament that ends with a podium show for the winners and a separate party for whoever came last. It looks like a toy shop: blister packs, bright orange track and glossy die-cast cars. An arcade, top-down multiplayer kart racer and party game.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?dd81f79e">
+<link rel="stylesheet" href="style.css?e93b1c33">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ff6a13%22%2F%3E%3Cpath%20d%3D%22M8%2044h14a14%2014%200%201%201%2020%200h14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 </head>
@@ -108,7 +108,7 @@
         <div id="g-mode" class="seg" role="radiogroup" aria-label="Single race or tournament"></div>
         <div id="g-tracks" class="tracks" role="radiogroup" aria-label="Track"></div>
         <p id="g-track" aria-live="polite"></p>
-        <div id="g-tools" class="row" hidden><button id="g-dice" class="btn small">Surprise me</button><button id="g-all" class="btn small">All ten</button><button id="g-none" class="btn small">Clear</button></div>
+        <div id="g-tools" class="row" hidden><button id="g-dice" class="btn small">Surprise me</button><button id="g-all" class="btn small">All twenty</button><button id="g-none" class="btn small">Clear</button></div>
         <div class="opts">
           <div><span>Laps</span><div id="g-laps" class="seg" role="radiogroup" aria-label="Laps"></div></div>
           <div><span>Bots</span><div class="step"><button id="g-less" aria-label="Fewer bots">&minus;</button><output id="g-bots" aria-label="Bots">3</output><button id="g-more" aria-label="More bots">+</button></div></div>
@@ -132,6 +132,7 @@
     <button id="h-set" data-set aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
     <button id="h-quit" aria-label="Quit race"><svg><use href="#i-quit"/></svg></button>
   </div>
+  <p id="h-twist" role="alert" hidden><svg><use href="#i-next"/></svg><b>Left is right!</b><svg><use href="#i-prev"/></svg><i></i></p>
   <p id="h-wrong" role="alert" hidden>Wrong way</p>
   <p id="h-hint" hidden></p>
   <button id="h-item" aria-label="Use pick-up"><span class="reel"></span><span class="ammo" hidden><i></i><i></i><i></i></span><kbd>E</kbd></button>
@@ -214,6 +215,6 @@
   <form method="dialog"><button id="set-ok" class="btn sun">Done</button><button type="button" id="set-full" class="btn small">Full screen</button><button type="button" id="set-reset" class="btn small">Back to normal</button></form>
 </dialog>
 
-<script type="module" src="js/main.js?36171b85"></script>
+<script type="module" src="js/main.js?9b059a54"></script>
 </body>
 </html>
