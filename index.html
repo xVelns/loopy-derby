@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loopy Derby</title>
+<meta name="description" content="Loopy Derby is a silly 3D toy-car racing game for the browser. Pick a toy car, a paint colour and a daft driver, then race friends on their own devices or up to seven bots around ten plastic tracks with loops, spirals and jumps, using pick-ups and pop-out wings. String two to ten tracks together into a tournament that ends with a podium show for the winners and a separate party for whoever came last. It looks like a toy shop: blister packs, bright orange track and glossy die-cast cars. An arcade, top-down multiplayer kart racer and party game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ff6a13%22%2F%3E%3Cpath%20d%3D%22M8%2044h14a14%2014%200%201%201%2020%200h14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-screen="title" class="loading">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="-60 -20 960 430">
+  <g class="lo-edge"><path class="" transform="translate(0 160) scale(1)" d="M95 -92 95 -52Q95 -43 98 -39Q101 -34 109 -34H160Q169 -34 169 -20Q169 -10 166 -5Q164 -0 156 0Q128 1 100 1Q72 1 30 0Q22 0 18 -3Q13 -7 13 -13Q11 -30 11 -68Q11 -105 12 -118Q13 -131 16 -136Q19 -140 27 -140H80Q89 -140 92 -136Q94 -131 95 -121Q95 -112 95 -92Z"/>
+<path class="" transform="translate(412 160) scale(1)" d="M88 -30Q100 -30 100 -50Q100 -69 88 -69Q83 -69 80 -66Q76 -63 76 -58V-42Q76 -37 80 -34Q83 -30 88 -30ZM24 -102 61 -102Q65 -102 69 -99Q73 -96 73 -90Q81 -97 92 -101Q103 -105 114 -105Q132 -105 144 -91Q156 -78 156 -51Q156 -36 152 -25Q148 -14 141 -8Q127 3 108 3Q89 3 78 -10Q77 -11 76 -11Q75 -10 75 -9Q75 5 74 22Q74 29 71 32Q69 35 62 35H24Q17 35 15 31Q13 28 13 22Q12 3 12 -27L13 -92Q13 -96 16 -99Q20 -102 24 -102Z"/>
+<path class="" transform="translate(572 160) scale(1)" d="M26 8Q53 8 53 0Q53 -3 50 -8Q35 -31 6 -86Q4 -91 4 -94Q4 -102 12 -102H56Q63 -102 66 -100Q69 -98 72 -92L91 -57Q92 -55 94 -55Q97 -55 98 -57L117 -97Q119 -101 121 -102Q122 -102 124 -102H145Q148 -102 149 -99Q150 -98 150 -96Q150 -95 148 -92Q147 -89 133 -60Q119 -31 112 -18Q105 -4 102 1Q99 6 95 13Q90 20 85 23Q81 27 74 30Q63 37 45 37Q27 37 21 34Q15 30 15 20Q15 15 17 11Q19 8 22 8Z"/>
+<path class=" b" transform="translate(128 338) scale(1)" d="M104 -0Q91 1 66 1Q41 1 32 0Q22 -1 18 -3Q13 -6 13 -11Q12 -33 12 -61Q12 -88 12 -119Q13 -139 30 -140Q42 -141 68 -141Q93 -141 107 -140Q121 -139 135 -133Q148 -127 156 -118Q173 -99 173 -73Q173 -46 155 -25Q147 -15 134 -8Q120 -1 104 -0ZM95 -97V-48Q95 -47 96 -45Q97 -44 99 -44Q112 -44 119 -53Q126 -62 126 -74Q126 -86 120 -94Q113 -103 103 -103Q100 -103 99 -103Q95 -102 95 -97Z"/>
+<path class=" b" transform="translate(304 338) scale(1)" d="M129 -91Q140 -80 140 -65Q140 -42 101 -42Q87 -42 73 -45Q73 -32 78 -26Q82 -21 93 -21Q104 -21 111 -23Q118 -26 123 -28Q127 -31 130 -31Q133 -31 135 -28Q139 -24 139 -18Q139 -12 136 -9Q134 -7 128 -5Q109 3 74 3Q45 3 27 -11Q8 -25 8 -48Q8 -60 12 -69Q16 -79 23 -85Q30 -91 40 -96Q49 -100 58 -102Q68 -104 82 -104Q97 -104 110 -101Q123 -97 129 -91ZM86 -81Q74 -81 73 -62Q82 -61 83 -61Q96 -61 96 -70Q96 -81 86 -81Z"/>
+<path class=" b" transform="translate(448 338) scale(1)" d="M25 -102H64Q71 -102 73 -99Q76 -96 76 -90V-83Q87 -104 112 -104Q121 -104 126 -99Q131 -93 131 -84Q131 -75 127 -66Q122 -58 113 -58Q109 -58 102 -62Q95 -66 90 -66Q86 -66 81 -63Q77 -59 77 -52Q77 -20 75 -9Q75 -6 72 -3Q69 -1 62 -0Q55 0 48 0Q41 0 24 -1Q19 -1 17 -3Q14 -6 13 -9Q12 -22 12 -49Q12 -76 13 -86Q14 -96 16 -99Q18 -102 25 -102Z"/>
+<path class=" b" transform="translate(575 338) scale(1)" d="M88 -30Q99 -30 99 -50Q99 -69 88 -69Q83 -69 79 -66Q76 -63 76 -58V-42Q76 -37 79 -34Q83 -30 88 -30ZM12 -9 12 -75Q12 -105 13 -133Q13 -140 15 -143Q17 -146 24 -146H62Q69 -146 71 -143Q74 -140 74 -130Q75 -119 75 -93Q75 -92 76 -91Q76 -90 77 -91Q91 -104 111 -104Q131 -104 144 -92Q156 -79 156 -50Q156 -22 144 -10Q131 3 111 3Q81 3 73 -11Q72 -6 69 -3Q65 -0 61 0Q56 0 45 0L24 0Q20 0 16 -3Q12 -5 12 -9Z"/>
+<path class=" b" transform="translate(733 338) scale(1)" d="M26 8Q53 8 53 0Q53 -3 50 -8Q35 -31 6 -86Q4 -91 4 -94Q4 -102 12 -102H56Q63 -102 66 -100Q69 -98 72 -92L91 -57Q92 -55 94 -55Q97 -55 98 -57L117 -97Q119 -101 121 -102Q122 -102 124 -102H145Q148 -102 149 -99Q150 -98 150 -96Q150 -95 148 -92Q147 -89 133 -60Q119 -31 112 -18Q105 -4 102 1Q99 6 95 13Q90 20 85 23Q81 27 74 30Q63 37 45 37Q27 37 21 34Q15 30 15 20Q15 15 17 11Q19 8 22 8Z"/><path class="t0" d="M-40 165H232a60 60 0 1 0 -.1 0H344a60 60 0 1 0 -.1 0H752"/></g>
+  <path class="t1" d="M-40 165H232a60 60 0 1 0 -.1 0H344a60 60 0 1 0 -.1 0H752"/><path class="t2" d="M232 165a60 60 0 1 0 -.1 0M344 165a60 60 0 1 0 -.1 0"/><path class="t3" d="M-40 165H232a60 60 0 1 0 -.1 0H344a60 60 0 1 0 -.1 0H752"/>
+  <g class="lo-face"><path class="" transform="translate(0 160) scale(1)" d="M95 -92 95 -52Q95 -43 98 -39Q101 -34 109 -34H160Q169 -34 169 -20Q169 -10 166 -5Q164 -0 156 0Q128 1 100 1Q72 1 30 0Q22 0 18 -3Q13 -7 13 -13Q11 -30 11 -68Q11 -105 12 -118Q13 -131 16 -136Q19 -140 27 -140H80Q89 -140 92 -136Q94 -131 95 -121Q95 -112 95 -92Z"/>
+<path class="" transform="translate(412 160) scale(1)" d="M88 -30Q100 -30 100 -50Q100 -69 88 -69Q83 -69 80 -66Q76 -63 76 -58V-42Q76 -37 80 -34Q83 -30 88 -30ZM24 -102 61 -102Q65 -102 69 -99Q73 -96 73 -90Q81 -97 92 -101Q103 -105 114 -105Q132 -105 144 -91Q156 -78 156 -51Q156 -36 152 -25Q148 -14 141 -8Q127 3 108 3Q89 3 78 -10Q77 -11 76 -11Q75 -10 75 -9Q75 5 74 22Q74 29 71 32Q69 35 62 35H24Q17 35 15 31Q13 28 13 22Q12 3 12 -27L13 -92Q13 -96 16 -99Q20 -102 24 -102Z"/>
+<path class="" transform="translate(572 160) scale(1)" d="M26 8Q53 8 53 0Q53 -3 50 -8Q35 -31 6 -86Q4 -91 4 -94Q4 -102 12 -102H56Q63 -102 66 -100Q69 -98 72 -92L91 -57Q92 -55 94 -55Q97 -55 98 -57L117 -97Q119 -101 121 -102Q122 -102 124 -102H145Q148 -102 149 -99Q150 -98 150 -96Q150 -95 148 -92Q147 -89 133 -60Q119 -31 112 -18Q105 -4 102 1Q99 6 95 13Q90 20 85 23Q81 27 74 30Q63 37 45 37Q27 37 21 34Q15 30 15 20Q15 15 17 11Q19 8 22 8Z"/>
+<path class=" b" transform="translate(128 338) scale(1)" d="M104 -0Q91 1 66 1Q41 1 32 0Q22 -1 18 -3Q13 -6 13 -11Q12 -33 12 -61Q12 -88 12 -119Q13 -139 30 -140Q42 -141 68 -141Q93 -141 107 -140Q121 -139 135 -133Q148 -127 156 -118Q173 -99 173 -73Q173 -46 155 -25Q147 -15 134 -8Q120 -1 104 -0ZM95 -97V-48Q95 -47 96 -45Q97 -44 99 -44Q112 -44 119 -53Q126 -62 126 -74Q126 -86 120 -94Q113 -103 103 -103Q100 -103 99 -103Q95 -102 95 -97Z"/>
+<path class=" b" transform="translate(304 338) scale(1)" d="M129 -91Q140 -80 140 -65Q140 -42 101 -42Q87 -42 73 -45Q73 -32 78 -26Q82 -21 93 -21Q104 -21 111 -23Q118 -26 123 -28Q127 -31 130 -31Q133 -31 135 -28Q139 -24 139 -18Q139 -12 136 -9Q134 -7 128 -5Q109 3 74 3Q45 3 27 -11Q8 -25 8 -48Q8 -60 12 -69Q16 -79 23 -85Q30 -91 40 -96Q49 -100 58 -102Q68 -104 82 -104Q97 -104 110 -101Q123 -97 129 -91ZM86 -81Q74 -81 73 -62Q82 -61 83 -61Q96 -61 96 -70Q96 -81 86 -81Z"/>
+<path class=" b" transform="translate(448 338) scale(1)" d="M25 -102H64Q71 -102 73 -99Q76 -96 76 -90V-83Q87 -104 112 -104Q121 -104 126 -99Q131 -93 131 -84Q131 -75 127 -66Q122 -58 113 -58Q109 -58 102 -62Q95 -66 90 -66Q86 -66 81 -63Q77 -59 77 -52Q77 -20 75 -9Q75 -6 72 -3Q69 -1 62 -0Q55 0 48 0Q41 0 24 -1Q19 -1 17 -3Q14 -6 13 -9Q12 -22 12 -49Q12 -76 13 -86Q14 -96 16 -99Q18 -102 25 -102Z"/>
+<path class=" b" transform="translate(575 338) scale(1)" d="M88 -30Q99 -30 99 -50Q99 -69 88 -69Q83 -69 79 -66Q76 -63 76 -58V-42Q76 -37 79 -34Q83 -30 88 -30ZM12 -9 12 -75Q12 -105 13 -133Q13 -140 15 -143Q17 -146 24 -146H62Q69 -146 71 -143Q74 -140 74 -130Q75 -119 75 -93Q75 -92 76 -91Q76 -90 77 -91Q91 -104 111 -104Q131 -104 144 -92Q156 -79 156 -50Q156 -22 144 -10Q131 3 111 3Q81 3 73 -11Q72 -6 69 -3Q65 -0 61 0Q56 0 45 0L24 0Q20 0 16 -3Q12 -5 12 -9Z"/>
+<path class=" b" transform="translate(733 338) scale(1)" d="M26 8Q53 8 53 0Q53 -3 50 -8Q35 -31 6 -86Q4 -91 4 -94Q4 -102 12 -102H56Q63 -102 66 -100Q69 -98 72 -92L91 -57Q92 -55 94 -55Q97 -55 98 -57L117 -97Q119 -101 121 -102Q122 -102 124 -102H145Q148 -102 149 -99Q150 -98 150 -96Q150 -95 148 -92Q147 -89 133 -60Q119 -31 112 -18Q105 -4 102 1Q99 6 95 13Q90 20 85 23Q81 27 74 30Q63 37 45 37Q27 37 21 34Q15 30 15 20Q15 15 17 11Q19 8 22 8Z"/></g>
+</symbol>
+<symbol id="burst" viewBox="0 0 200 200"><path d="M100.0 2.0L115.6 21.5L137.5 9.5L144.4 33.5L169.3 30.7L166.5 55.6L190.5 62.5L178.5 84.4L198.0 100.0L178.5 115.6L190.5 137.5L166.5 144.4L169.3 169.3L144.4 166.5L137.5 190.5L115.6 178.5L100.0 198.0L84.4 178.5L62.5 190.5L55.6 166.5L30.7 169.3L33.5 144.4L9.5 137.5L21.5 115.6L2.0 100.0L21.5 84.4L9.5 62.5L33.5 55.6L30.7 30.7L55.6 33.5L62.5 9.5L84.4 21.5Z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15.5 4 7 12l8.500 8"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M8.500 4 17 12l-8.500 8"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path class="f" d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15.500 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path class="f" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3" style="stroke:#fff;fill:none"/></symbol>
+<symbol id="i-horn" viewBox="0 0 24 24"><path class="f" d="M5 10h4l10-5v14L9 14H5z"/><path d="M6 15v4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path class="f" stroke="none" fill-rule="evenodd" d="M10.2 4.8L10.2 1.6L13.8 1.6L13.8 4.8L15.8 5.6L18.1 3.3L20.7 5.9L18.4 8.2L19.2 10.2L22.4 10.2L22.4 13.8L19.2 13.8L18.4 15.8L20.7 18.1L18.1 20.7L15.8 18.4L13.8 19.2L13.8 22.4L10.2 22.4L10.2 19.2L8.2 18.4L5.9 20.7L3.3 18.1L5.6 15.8L4.8 13.8L1.6 13.8L1.6 10.2L4.8 10.2L5.6 8.2L3.3 5.9L5.9 3.3L8.2 5.6ZM12 8.4a3.6 3.6 0 1 0 .01 0Z"/></symbol>
+<symbol id="i-quit" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M18.500 7.500a8 8 0 1 0 1.400 6.500"/><path class="f" d="M20.500 2.500v7h-7z"/></symbol>
+<symbol id="i-brake" viewBox="0 0 24 24"><path d="m5 12 7 7 7-7M5 5l7 7 7-7"/></symbol>
+<symbol id="i-drift" viewBox="0 0 24 24"><path d="M7 21c-3-6 5-7 2-13M15 21c-3-6 5-7 2-13"/><path class="f" d="m5 9 3.500-6L13 8zM13 9l3.500-6L21 8z"/></symbol>
+<symbol id="i-wings" viewBox="0 0 24 24"><path class="f" d="M10.500 9C8 5 4 4.500 1 5.500c0 5 4 9 9.500 9zM13.500 9c2.500-4 6.500-4.500 9.500-3.500 0 5-4 9-9.500 9z"/><path d="M12 6v13"/></symbol>
+</svg>
+
+<canvas id="gl"></canvas>
+
+<main>
+<section id="title" aria-label="Title">
+  <h1 aria-label="Loopy Derby"><svg class="logo" viewBox="-60 -20 960 430" aria-hidden="true"><use href="#logo" x="-60" y="-20" width="960" height="430"/><g class="lap"><path fill="#14213d" d="M-22-27h44v20h-44z"/><path fill="#e8322c" d="M-25-24q14-3 24-11 14-4 26 11v8h-50z"/><circle cx="2" cy="-37" r="10" fill="#fff"/><path fill="#14213d" d="M4-41h9v6H4z"/><circle cx="-14" cy="-14" r="9" fill="#14213d"/><circle cx="15" cy="-14" r="9" fill="#14213d"/><circle cx="-14" cy="-14" r="3.500" fill="#ffd21f"/><circle cx="15" cy="-14" r="3.500" fill="#ffd21f"/></g></svg></h1>
+  <div class="go">
+    <button id="t-online" class="btn big red">Race with friends</button>
+    <button id="t-solo" class="btn big">Race the bots</button>
+    <div class="row"><button class="btn small ink" data-help>How to drive</button><button class="btn small ink" data-set>Settings</button></div>
+  </div>
+  <p class="wait" role="status">Unpacking the toys<i></i></p>
+</section>
+
+<section id="garage" aria-label="Garage">
+  <div class="stage">
+    <div class="pack side l back" aria-hidden="true"></div>
+    <div class="pack side r back" aria-hidden="true"></div>
+    <div class="pack main back" aria-hidden="true">
+      <i class="hole"></i>
+      <svg class="brand"><use href="#logo"/></svg>
+      <div class="window"><i class="rays"></i></div>
+    </div>
+    <div class="pack main front">
+      <div class="window"><i class="shine"></i><i id="carRect"></i></div>
+      <div class="ages"><svg aria-hidden="true"><use href="#burst"/></svg><span>Ages 3<br>to 103</span></div>
+      <button id="g-prev" class="arrow" aria-label="Previous car"><svg><use href="#i-prev"/></svg></button>
+      <button id="g-next" class="arrow" aria-label="Next car"><svg><use href="#i-next"/></svg></button>
+      <div class="label" aria-live="polite"><h2 id="g-name"></h2><p id="g-blurb"></p></div>
+      <dl id="g-stats"></dl>
+    </div>
+    <div id="g-cars" class="front" role="radiogroup" aria-label="Car"></div>
+  </div>
+
+  <div class="panel front">
+    <div class="scroll">
+      <section id="online" hidden>
+        <div id="on-msg" role="status"></div>
+        <div id="on-key" hidden><label for="k-in">Got a key from a friend?</label><div class="row"><input id="k-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Key or link"><button id="k-go" class="btn small sun">Join</button></div></div>
+        <div id="on-rooms"></div>
+        <div id="on-room" hidden>
+          <header><h3>Your room</h3></header>
+          <div class="key"><span>Room key</span><b id="r-code"></b><button id="r-key" class="btn small sun">Copy key</button><button id="r-link" class="btn small sun">Copy link</button></div>
+          <ul id="r-players"></ul>
+          <p id="r-how">Send the link, or the key. With a key, friends press Race with friends and type it in.<span id="r-who"></span></p>
+          <div class="row"><button id="r-leave" class="btn small">Leave room</button></div>
+        </div>
+      </section>
+      <section>
+        <h3>Driver</h3>
+        <label class="name"><span>Name on the door</span><input id="g-you" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your name"></label>
+        <div id="g-heads" class="heads" role="radiogroup" aria-label="Driver head"></div>
+        <div id="g-paints" class="paints" role="radiogroup" aria-label="Paint"></div>
+      </section>
+      <fieldset id="g-setup">
+        <h3>Track</h3>
+        <p id="g-locked" hidden></p>
+        <div id="g-mode" class="seg" role="radiogroup" aria-label="Single race or tournament"></div>
+        <div id="g-tracks" class="tracks" role="radiogroup" aria-label="Track"></div>
+        <p id="g-track" aria-live="polite"></p>
+        <div id="g-tools" class="row" hidden><button id="g-dice" class="btn small">Surprise me</button><button id="g-all" class="btn small">All ten</button><button id="g-none" class="btn small">Clear</button></div>
+        <div class="opts">
+          <div><span>Laps</span><div id="g-laps" class="seg" role="radiogroup" aria-label="Laps"></div></div>
+          <div><span>Bots</span><div class="step"><button id="g-less" aria-label="Fewer bots">&minus;</button><output id="g-bots" aria-label="Bots">3</output><button id="g-more" aria-label="More bots">+</button></div></div>
+          <div class="wide"><span>Bot mood</span><div id="g-level" class="seg" role="radiogroup" aria-label="Bot mood"></div></div>
+        </div>
+      </fieldset>
+      <div class="row foot"><button class="btn small" data-set>Settings</button><button class="btn small" data-help>How to drive</button><button id="g-swap" class="btn small">Race with friends</button></div>
+    </div>
+    <div class="bar"><p id="g-why" hidden></p><button id="g-race" class="btn big red" aria-describedby="g-why">Race</button><p id="g-wait" role="status" hidden></p></div>
+  </div>
+</section>
+
+<section id="race" aria-label="Race">
+  <div id="mess" aria-hidden="true"><div class="cream"></div><div class="drops"></div></div>
+  <ol id="h-board" aria-label="Positions"></ol>
+  <div id="h-lap"><span id="h-race" hidden>Race <b></b>/<b></b></span><span>Lap <b id="h-n">1</b>/<b id="h-of">3</b></span><time id="h-time">0:00.0</time></div>
+  <div id="h-map" aria-hidden="true"><canvas></canvas></div>
+  <div id="h-btns">
+    <button id="h-mute" aria-label="Sound" aria-pressed="true"><svg><use href="#i-sound"/></svg></button>
+    <button id="h-cam" aria-label="Change camera"><svg><use href="#i-camera"/></svg></button>
+    <button id="h-honk" aria-label="Honk"><svg><use href="#i-horn"/></svg></button>
+    <button id="h-set" data-set aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+    <button id="h-quit" aria-label="Quit race"><svg><use href="#i-quit"/></svg></button>
+  </div>
+  <p id="h-wrong" role="alert" hidden>Wrong way</p>
+  <p id="h-hint" hidden></p>
+  <button id="h-item" aria-label="Use pick-up"><span class="reel"></span><span class="ammo" hidden><i></i><i></i><i></i></span><kbd>E</kbd></button>
+  <div id="h-speed" aria-hidden="true">
+    <svg class="flare"><use href="#burst"/></svg>
+    <svg class="dial" viewBox="0 0 200 200"><circle class="rim" cx="100" cy="100" r="97"/><circle class="slot" cx="100" cy="100" r="88"/><circle class="charge" cx="100" cy="100" r="88" pathLength="100"/><circle class="face" cx="100" cy="100" r="78"/><g class="ticks"></g><path class="needle" d="M94 104 98 34h4l4 70z"/><circle class="cap" cx="100" cy="100" r="13"/><text class="num" x="100" y="152">0</text><text class="unit" x="100" y="170"><tspan>toy </tspan>mph</text></svg>
+  </div>
+  <div id="h-hold" role="status" hidden><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84"/><circle class="fill" cx="100" cy="100" r="84" pathLength="100"/></svg><b>Back on the track</b></div>
+  <div id="pad">
+    <div class="steer"><b><svg><use href="#i-prev"/></svg></b><b><svg><use href="#i-next"/></svg></b></div>
+    <button class="reset" aria-label="Back on the track, hold for a second"><svg><use href="#i-reset"/></svg></button>
+    <button class="brake" aria-label="Brake"><svg><use href="#i-brake"/></svg></button>
+    <button class="drift"><svg><use href="#i-drift"/></svg><span>Drift</span></button>
+  </div>
+</section>
+
+<section id="results" aria-label="Results">
+  <div class="sheet">
+    <div class="podium"></div><button class="gear" data-set aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+    <div class="tail"><header id="o-cup" hidden><h3>Standings</h3><p></p></header><p id="o-wait" role="status" hidden></p><ol id="o-list"></ol>
+    <div class="row"><button id="o-again" class="btn big red">Race again</button><button id="o-new" class="btn big" hidden>New tournament</button><button id="o-garage" class="btn big">Garage</button></div></div>
+  </div>
+</section>
+
+<section id="show" aria-label="Podium">
+  <div id="caption" role="status"></div>
+  <button id="s-skip" class="btn small">Skip</button>
+</section>
+</main>
+
+<div id="count" aria-hidden="true" hidden><svg><use href="#burst"/></svg><b></b></div>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="toast" role="status"></div>
+<div id="fps" aria-hidden="true" hidden></div>
+
+<div id="load" role="status" hidden>
+  <div class="l-card"><b id="l-kick"></b><h2 id="l-title"></h2><p id="l-sub"></p><canvas id="l-map" aria-hidden="true"></canvas></div>
+  <div class="l-road" aria-hidden="true"><img id="l-car" alt=""><i></i></div>
+  <p id="l-tip"></p>
+</div>
+
+<dialog id="help" aria-labelledby="help-h">
+  <h2 id="help-h" tabindex="-1" autofocus>How to drive</h2>
+  <dl>
+    <div><dt><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd></div>
+    <div><dt><kbd>&uarr;</kbd><kbd>&darr;</kbd> or <kbd>W</kbd><kbd>S</kbd></dt><dd>Go and brake</dd></div>
+    <div><dt><kbd>Space</kbd></dt><dd>Drift. In the air, hold it to open your wings</dd></div>
+    <div><dt><kbd>E</kbd> or <kbd>Shift</kbd></dt><dd>Use your pick-up</dd></div>
+    <div><dt><kbd>H</kbd></dt><dd>Honk</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Change camera</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>Stuck? Hold it for a second to get back on the track</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Pause and settings</dd></div>
+  </dl>
+  <p>On a phone the car drives itself forward. Steer with your left thumb, and drift, brake and fire with your right. Stuck? Hold the round arrow for a second.</p>
+  <p>In a tournament the points of all races add up. The leader starts each new race from the back.</p>
+  <form method="dialog"><button class="btn sun">Got it</button></form>
+</dialog>
+
+<dialog id="set" aria-labelledby="set-h">
+  <header><i class="hole"></i><h2 id="set-h" tabindex="-1" autofocus>Settings</h2><p id="set-note" role="status" hidden></p></header>
+  <div class="s-body">
+    <section><h3>Sound</h3>
+      <label class="opt"><span>Sound on</span><input type="checkbox" role="switch" name="sound"></label>
+      <label class="opt vol"><span>Sound effects</span><input type="range" name="sfx" step="5"><b aria-hidden="true"></b></label>
+      <label class="opt vol"><span>Engine</span><input type="range" name="engine" step="5"><b aria-hidden="true"></b></label>
+      <label class="opt vol"><span>Music</span><input type="range" name="music" step="5"><b aria-hidden="true"></b></label>
+    </section>
+    <section><h3>Picture</h3>
+      <div class="pick"><span>Graphics</span><div id="set-graphics" class="seg" role="radiogroup" aria-label="Graphics" aria-describedby="set-auto"></div><small id="set-auto">Auto eases off when the game gets slow.</small></div>
+      <label class="opt"><span>Camera shake</span><input type="checkbox" role="switch" name="shake"></label>
+      <label class="opt"><span>Show frame rate</span><input type="checkbox" role="switch" name="fps"></label>
+    </section>
+    <section class="drive"><h3>Driving</h3>
+      <div class="pick"><span>Camera</span><div id="set-cam" class="seg" role="radiogroup" aria-label="Camera"></div></div>
+      <div class="pick"><span>Speed in</span><div id="set-unit" class="seg" role="radiogroup" aria-label="Speed in"></div></div>
+      <label class="opt"><span>Mini-map</span><input type="checkbox" role="switch" name="map"></label>
+      <label class="opt" id="set-go"><span>Drive forward by itself</span><input type="checkbox" role="switch" name="auto"></label>
+    </section>
+  </div>
+  <form method="dialog"><button id="set-ok" class="btn sun">Done</button><button type="button" id="set-full" class="btn small">Full screen</button><button type="button" id="set-reset" class="btn small">Back to normal</button></form>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
